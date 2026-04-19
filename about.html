@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - PinBot Discord Bot</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="background"></div>
+
+    <div id="cookieBanner" class="cookie-banner">
+        <div class="cookie-banner-content">
+            <p>We use cookies to enhance your experience. Please accept cookies to continue.</p>
+            <div class="cookie-banner-buttons">
+                <button id="acceptCookies" class="btn btn-primary">Accept Cookies</button>
+                <button id="declineCookies" class="btn btn-secondary">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="https://i.pinimg.com/originals/f6/dc/dd/f6dcdd3cf66c7e29d4b99d2d9b6e9e1d.png" alt="PinBot" class="logo-img" onerror="this.style.background='#e60023';this.src='';this.alt='P'">
+                <span class="gradient-text">PinBot</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link active">About</a></li>
+                <li><a href="commands.html" class="nav-link">Commands</a></li>
+                <li><a href="index.html#features" class="nav-link">Features</a></li>
+                <li><a href="index.html#invite" class="nav-link invite-btn">Invite</a></li>
+            </ul>
+            <div class="language-select-wrapper">
+                <label class="language-label" for="languageSelect">Language:</label>
+                <select id="languageSelect" class="language-select">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="ja">日本語</option>
+                    <option value="ko">한국어</option>
+                    <option value="pt">Português</option>
+                    <option value="zh">中文</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero about-hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="eyebrow">Meet PinBot</span>
+                <h1>About <span class="gradient-text">PinBot</span></h1>
+                <p>Discover what makes PinBot the best way to browse Pinterest from inside your Discord server. Learn about our commands, philosophy, and how it all works.</p>
+            </div>
+            <div class="hero-image">
+                <div style="font-size:7rem;line-height:1;text-align:center;padding:1rem;">📌</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="reveal">What is <span class="gradient-text">PinBot</span>?</h2>
+            <div class="about-content">
+                <div class="about-text reveal">
+                    <p>PinBot is a feature-rich Discord bot that brings Pinterest directly into your server. With a single command you can search any topic on Pinterest and browse paginated, image-rich results without ever opening a browser tab. Whether you're looking for profile pictures, wallpapers, aesthetic inspo, fashion, art, food photography, or travel shots — PinBot has a dedicated command for it.</p>
+                    <p>With over <span id="aboutCommandCount">55+</span> commands across <span id="aboutCategoryCount">8</span> different categories, PinBot offers deep Pinterest integration with a clean and intuitive Discord interface. Sessions are private, auto-expire, and only the person who ran the command can navigate results.</p>
+                </div>
+            </div>
+
+            <h2 class="reveal">Core Features</h2>
+            <div class="about-grid">
+                <div class="about-card reveal">
+                    <div class="card-icon">📌</div>
+                    <h3>Pinterest Search</h3>
+                    <p>Search anything on Pinterest with <code>,pfp &lt;query&gt;</code>. Results are fetched live from the Pinterest API and displayed as beautiful Discord embeds.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">🖼️</div>
+                    <h3>Paginated Results</h3>
+                    <p>Get up to 25 Pinterest results per search, displayed 3 per page with ◀ Prev and Next ▶ navigation buttons built into Discord.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">🎨</div>
+                    <h3>Aesthetic Commands</h3>
+                    <p>50+ dedicated commands for popular aesthetics: dark, pastel, grunge, cottagecore, y2k, dreamcore, vaporwave, minimalist, and many more.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">🌈</div>
+                    <h3>Color Search</h3>
+                    <p>Browse Pinterest by color with <code>,pink</code>, <code>,blue</code>, <code>,red</code>, <code>,purple</code>, <code>,neon</code>, <code>,green</code>, <code>,brown</code>, and more.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">👗</div>
+                    <h3>Fashion & Beauty</h3>
+                    <p>Dedicated commands for outfits, streetwear, nails, hair, makeup, tattoos, jewelry, and shoes — perfect for aesthetic servers.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">🌿</div>
+                    <h3>Nature & Travel</h3>
+                    <p>Explore Pinterest's nature and travel photography with commands for forest, ocean, city, sunset, café, and seasonal themes.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">🎲</div>
+                    <h3>Random & Trending</h3>
+                    <p>Use <code>,random</code> for a surprise aesthetic or <code>,trending</code> to see a curated list of popular Pinterest searches right now.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">🔒</div>
+                    <h3>Private Sessions</h3>
+                    <p>Only the person who ran the search can navigate or close results. Sessions automatically expire after 5 minutes of inactivity.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">⚡</div>
+                    <h3>Async & Fast</h3>
+                    <p>Built with Python asyncio and aiohttp for non-blocking API calls. Images load fast and the bot stays responsive even under heavy use.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">📊</div>
+                    <h3>Search Utilities</h3>
+                    <p>Use <code>,saves</code> to count results for a query, <code>,pfpinfo</code> for detailed pin info, or <code>,pfppage</code> to jump to any page instantly.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Rate Limit Safe</h3>
+                    <p>Built-in rate limit handling for the Pinterest API ensures the bot stays online and responsive even during busy periods.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">📖</div>
+                    <h3>Rich Help System</h3>
+                    <p>Full Discord help menu with category dropdown, per-command detail pages, and ◀ ▶ navigation between commands.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 class="reveal">By the Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-card reveal">
+                    <h3>55+</h3>
+                    <p>Commands</p>
+                </div>
+                <div class="stat-card reveal">
+                    <h3>8</h3>
+                    <p>Categories</p>
+                </div>
+                <div class="stat-card reveal">
+                    <h3>25</h3>
+                    <p>Results/Search</p>
+                </div>
+                <div class="stat-card reveal">
+                    <h3>∞</h3>
+                    <p>Queries Supported</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 PinBot. Made with ❤️ and 📌</p>
+            <div class="view-counter" id="viewCounter">
+                <span class="pulse-dot"></span>
+                <span>Total Views:</span>
+                <span id="viewCount">...</span>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="commands.html">Commands</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

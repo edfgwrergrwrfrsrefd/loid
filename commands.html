@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commands - PinBot Discord Bot</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="background"></div>
+
+    <div id="cookieBanner" class="cookie-banner">
+        <div class="cookie-banner-content">
+            <p>We use cookies to enhance your experience. Please accept cookies to continue.</p>
+            <div class="cookie-banner-buttons">
+                <button id="acceptCookies" class="btn btn-primary">Accept Cookies</button>
+                <button id="declineCookies" class="btn btn-secondary">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="https://i.pinimg.com/originals/f6/dc/dd/f6dcdd3cf66c7e29d4b99d2d9b6e9e1d.png" alt="PinBot" class="logo-img" onerror="this.style.background='#e60023';this.src='';this.alt='P'">
+                <span class="gradient-text">PinBot</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="commands.html" class="nav-link active">Commands</a></li>
+                <li><a href="index.html#features" class="nav-link">Features</a></li>
+                <li><a href="index.html#invite" class="nav-link invite-btn">Invite</a></li>
+            </ul>
+            <div class="language-select-wrapper">
+                <label class="language-label" for="languageSelect">Language:</label>
+                <select id="languageSelect" class="language-select">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="ja">日本語</option>
+                    <option value="ko">한국어</option>
+                    <option value="pt">Português</option>
+                    <option value="zh">中文</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Commands Hero -->
+    <section id="commands" class="commands">
+        <div class="container">
+            <div class="commands-hero">
+                <div class="commands-hero-left">
+                    <div style="font-size:4rem;line-height:1;">📌</div>
+                    <div>
+                        <h2>Commands</h2>
+                        <p>Browse all PinBot commands by category. Search or filter to find exactly what you need.</p>
+                    </div>
+                </div>
+                <div class="commands-summary">
+                    <span id="commandCount">55+</span>
+                    <span id="commandStatus">Showing 55+ commands</span>
+                </div>
+            </div>
+
+            <!-- Commands Panel -->
+            <div class="commands-panel">
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" class="search-bar" placeholder="Search commands...">
+                </div>
+                <div id="categoryButtons" class="category-buttons"></div>
+                <div id="commandsContainer" class="commands-container"></div>
+                <div id="noResults" class="no-results" style="display:none;">
+                    <p>No commands found matching your search.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 PinBot. Made with ❤️ and 📌</p>
+            <div class="view-counter" id="viewCounter">
+                <span class="pulse-dot"></span>
+                <span>Total Views:</span>
+                <span id="viewCount">...</span>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="commands.html">Commands</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

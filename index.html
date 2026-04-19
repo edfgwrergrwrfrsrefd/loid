@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PinBot - Pinterest Discord Bot</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="background"></div>
+
+    <div id="cookieBanner" class="cookie-banner">
+        <div class="cookie-banner-content">
+            <p>We use cookies to enhance your experience. Please accept cookies to continue.</p>
+            <div class="cookie-banner-buttons">
+                <button id="acceptCookies" class="btn btn-primary">Accept Cookies</button>
+                <button id="declineCookies" class="btn btn-secondary">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="https://i.pinimg.com/originals/f6/dc/dd/f6dcdd3cf66c7e29d4b99d2d9b6e9e1d.png" alt="PinBot" class="logo-img" onerror="this.style.background='#e60023';this.src='';this.alt='P'">
+                <span class="gradient-text">PinBot</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="commands.html" class="nav-link">Commands</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#invite" class="nav-link invite-btn">Invite</a></li>
+            </ul>
+            <div class="language-select-wrapper">
+                <label class="language-label" for="languageSelect">Language:</label>
+                <select id="languageSelect" class="language-select">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="ja">日本語</option>
+                    <option value="ko">한국어</option>
+                    <option value="pt">Português</option>
+                    <option value="zh">中文</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text-wrapper">
+                <div class="hero-text">
+                    <h1><span>Search</span> <span class="gradient-text">Pinterest</span><br>Inside Discord</h1>
+                    <p class="typewriter-text" id="typewriterText"></p>
+                    <div class="hero-buttons">
+                        <a href="#invite" class="btn btn-primary btn-large">Invite PinBot</a>
+                        <a href="commands.html" class="btn btn-secondary btn-large">View Commands</a>
+                    </div>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <h3 id="stat-commands">55+</h3>
+                        <p>Commands</p>
+                    </div>
+                    <div class="stat">
+                        <h3 id="stat-categories">8</h3>
+                        <p>Categories</p>
+                    </div>
+                    <div class="stat">
+                        <h3>∞</h3>
+                        <p>Searches</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Pinterest-style pin grid preview -->
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:1.5rem;">
+                    <div style="background:linear-gradient(135deg,rgba(230,0,35,0.2),rgba(218,112,214,0.15));border:1px solid rgba(230,0,35,0.2);border-radius:16px;padding:1rem;font-size:0.78rem;color:var(--text-secondary);">
+                        <div style="font-weight:700;color:var(--text);margin-bottom:4px;">,pfp anime girl</div>
+                        <div style="color:#e60023;font-size:0.7rem;">📌 25 results · page 1/9</div>
+                    </div>
+                    <div style="background:linear-gradient(135deg,rgba(218,112,214,0.15),rgba(111,183,255,0.1));border:1px solid rgba(218,112,214,0.2);border-radius:16px;padding:1rem;font-size:0.78rem;color:var(--text-secondary);">
+                        <div style="font-weight:700;color:var(--text);margin-bottom:4px;">,aesthetic dark</div>
+                        <div style="color:var(--accent);font-size:0.7rem;">📌 25 results · page 1/9</div>
+                    </div>
+                    <div style="background:linear-gradient(135deg,rgba(111,183,255,0.1),rgba(218,112,214,0.15));border:1px solid rgba(111,183,255,0.2);border-radius:16px;padding:1rem;font-size:0.78rem;color:var(--text-secondary);">
+                        <div style="font-weight:700;color:var(--text);margin-bottom:4px;">,wallpaper cyberpunk</div>
+                        <div style="color:var(--accent-alt);font-size:0.7rem;">📌 25 results · page 1/9</div>
+                    </div>
+                    <div style="background:linear-gradient(135deg,rgba(218,112,214,0.1),rgba(230,0,35,0.15));border:1px solid rgba(218,112,214,0.2);border-radius:16px;padding:1rem;font-size:0.78rem;color:var(--text-secondary);">
+                        <div style="font-weight:700;color:var(--text);margin-bottom:4px;">,neon vaporwave</div>
+                        <div style="color:var(--accent);font-size:0.7rem;">📌 25 results · page 1/9</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Grid -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Explore Categories</h2>
+            <div class="categories-grid" id="homeCategoryButtons"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="reveal">About <span class="gradient-text">PinBot</span></h2>
+            <div class="about-grid">
+                <div class="about-card reveal">
+                    <div class="card-icon">📌</div>
+                    <h3>Pinterest Search</h3>
+                    <p>Search any query on Pinterest directly from Discord. Get paginated results with ◀ ▶ navigation buttons.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">🖼️</div>
+                    <h3>PFP Finder</h3>
+                    <p>Find the perfect profile picture with <code>,pfp &lt;query&gt;</code>. Browse pages of results instantly.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">🎨</div>
+                    <h3>Aesthetic Search</h3>
+                    <p>50+ dedicated aesthetic commands — dark, pastel, grunge, cottagecore, y2k, vaporwave and more.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">🌈</div>
+                    <h3>Color Themes</h3>
+                    <p>Browse by color with commands like <code>,pink</code>, <code>,blue</code>, <code>,neon</code>, <code>,purple</code> and more.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">⚡</div>
+                    <h3>Fast & Paginated</h3>
+                    <p>Instant results with smooth page navigation. 3 images per page, up to 25 results per search.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">🔒</div>
+                    <h3>Safe & Private</h3>
+                    <p>Only the person who ran the command can navigate or close results. Sessions auto-expire after 5 minutes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2><span>Why Choose</span> <span class="gradient-text">PinBot</span>?</h2>
+                <p>Everything you need to browse Pinterest without leaving Discord. Fast, clean, and beautifully presented.</p>
+            </div>
+            <div class="features-list">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast & Reliable</h3>
+                    <p>Lightning-fast Pinterest API calls with async processing and built-in rate limit protection.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Beautiful Embeds</h3>
+                    <p>Rich Discord embeds with Pinterest-red accents, image previews, and clickable pin links.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">📖</div>
+                    <h3>55+ Commands</h3>
+                    <p>From <code>,pfp</code> to <code>,cottagecore</code> to <code>,moodboard</code> — a command for every aesthetic.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Actively Updated</h3>
+                    <p>New aesthetic categories and quality improvements shipped regularly based on community feedback.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="reveal">Get started in 3 steps</h2>
+            <div class="how-grid">
+                <div class="how-card reveal">
+                    <div class="how-icon">🚀</div>
+                    <h3>Invite PinBot</h3>
+                    <p>Add PinBot to your server with one click. Setup is instant — no configuration needed.</p>
+                </div>
+                <div class="how-card reveal">
+                    <div class="how-icon">🔍</div>
+                    <h3>Run a command</h3>
+                    <p>Type <code>,pfp aesthetic anime</code> or any of the 55+ Pinterest commands to get started.</p>
+                </div>
+                <div class="how-card reveal">
+                    <div class="how-icon">📌</div>
+                    <h3>Browse results</h3>
+                    <p>Navigate through paginated Pinterest results using ◀ Prev and Next ▶ buttons in Discord.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Extra Features -->
+    <section class="about extra-features">
+        <div class="container">
+            <h2 class="reveal">More Ways <span class="gradient-text">PinBot</span> Helps</h2>
+            <div class="about-grid">
+                <div class="about-card reveal">
+                    <div class="card-icon">🎭</div>
+                    <h3>Seasonal Search</h3>
+                    <p>Search by season with <code>,winter</code>, <code>,autumn</code>, <code>,spring</code>, and <code>,summer</code> commands.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">🌍</div>
+                    <h3>Travel & Nature</h3>
+                    <p>Find travel photography, forests, oceans, sunsets, and more with dedicated nature commands.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">👗</div>
+                    <h3>Fashion & Style</h3>
+                    <p>Browse outfit inspo, streetwear, nails, hair, makeup, and tattoo ideas from Pinterest.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">🎲</div>
+                    <h3>Random & Trending</h3>
+                    <p>Use <code>,random</code> for a surprise result or <code>,trending</code> to see what's hot on Pinterest.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">📊</div>
+                    <h3>Result Info</h3>
+                    <p>Use <code>,saves &lt;query&gt;</code> to count results or <code>,pfpinfo</code> for detailed pin information.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="card-icon">🎯</div>
+                    <h3>Jump to Page</h3>
+                    <p>Skip ahead with <code>,pfppage &lt;number&gt; &lt;query&gt;</code> to jump directly to any result page.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Invite Section -->
+    <section id="invite" class="invite">
+        <div class="container">
+            <h2 class="reveal">Ready to Add <span class="gradient-text">PinBot</span>?</h2>
+            <p class="reveal">Invite PinBot to your server and start browsing Pinterest without ever leaving Discord.</p>
+            <a href="https://discord.com/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=8&scope=bot%20applications.commands"
+               class="btn btn-primary btn-large reveal" target="_blank">
+                Invite Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 PinBot. Made with ❤️ and 📌</p>
+            <div class="view-counter" id="viewCounter">
+                <span class="pulse-dot"></span>
+                <span>Total Views:</span>
+                <span id="viewCount">...</span>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="commands.html">Commands</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
